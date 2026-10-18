@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LK — Skills</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#05030a;--red:#ff1f3d;--hot:#ff7a8c;--text:#f4e9ec;--mute:#a58a92;--panel:#12070b}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);color:var(--text);font-family:"Segoe UI",Inter,system-ui,sans-serif;overflow:hidden}
+body{background:radial-gradient(ellipse at 50% 50%,#2b030b 0%,#0c0208 48%,#05030a 80%)}
+
+.stage{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:min(100vw,1250px);height:min(96vh,860px);perspective:1200px;display:grid;place-items:center}
+#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.tilt{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(58deg)}
+.runes{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.runes svg{position:absolute;height:auto;filter:drop-shadow(0 0 6px var(--red)) drop-shadow(0 0 16px rgba(255,31,61,.55))}
+.r1{width:calc(var(--B)*1px);animation:spin 70s linear infinite}
+.r2{width:calc(var(--B)*.84px);animation:spin 42s linear infinite reverse}
+.r3{width:calc(var(--B)*.56px);animation:spin 28s linear infinite}
+.r4{width:calc(var(--B)*.3px);animation:spin 16s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.glow{position:absolute;width:44%;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,31,61,.5),rgba(255,31,61,.12) 50%,transparent 70%);
+  animation:pulse 3.6s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.2);opacity:.65}}
+
+.core{position:absolute;z-index:3;width:clamp(96px,13vw,150px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;
+  font:900 clamp(2rem,4.6vw,3.4rem)/1 Cinzel,Georgia,serif;color:#ffeaee;letter-spacing:.02em;
+  background:radial-gradient(circle,#26040b,#0a0206 70%);border:2px solid var(--red);
+  text-shadow:0 0 8px var(--red),0 0 22px var(--red),0 0 44px var(--red);
+  box-shadow:0 0 30px var(--red),0 0 80px rgba(255,31,61,.5),inset 0 0 26px rgba(255,31,61,.5);
+  animation:flick 5s infinite}
+@keyframes flick{0%,100%{filter:brightness(1)}46%{filter:brightness(1.25)}48%{filter:brightness(.85)}50%{filter:brightness(1.3)}}
+
+.nodes{position:absolute;inset:0}
+.node{position:absolute;left:0;top:0;display:flex;flex-direction:column;align-items:center;gap:6px;
+  background:none;border:0;color:var(--text);cursor:pointer;font:inherit;will-change:transform}
+.badge{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:1rem;
+  background:#0d0408;border:1.5px solid var(--red);color:var(--hot);
+  box-shadow:0 0 16px var(--red),inset 0 0 12px rgba(255,31,61,.4);
+  text-shadow:0 0 8px var(--red);transition:transform .2s,box-shadow .2s}
+.node:hover .badge,.node:focus-visible .badge{transform:scale(1.22);box-shadow:0 0 28px var(--red),0 0 50px var(--red),inset 0 0 16px rgba(255,31,61,.7)}
+.node:focus-visible{outline:2px solid var(--hot);outline-offset:6px;border-radius:12px}
+.node small{font-size:.74rem;color:#d9b9c0;white-space:nowrap;text-shadow:0 0 8px #000}
+
+.scrim{position:fixed;inset:0;background:rgba(3,1,4,.72);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .25s;z-index:20}
+.scrim.on{opacity:1;pointer-events:auto}
+.detail{position:fixed;z-index:21;left:50%;top:50%;width:min(92vw,440px);padding:26px;border-radius:18px;
+  background:var(--panel);border:1px solid rgba(255,31,61,.55);box-shadow:0 0 40px rgba(255,31,61,.35),0 30px 80px rgba(0,0,0,.7);
+  transform:translate(-50%,-46%) scale(.94);opacity:0;pointer-events:none;transition:.25s}
+.detail.on{transform:translate(-50%,-50%) scale(1);opacity:1;pointer-events:auto}
+.detail .head{display:flex;gap:14px;align-items:center;margin-bottom:18px}
+.detail .badge{width:56px;height:56px;flex:none}
+.detail h4{font-size:.8rem;color:var(--mute);font-weight:500;margin-bottom:12px}
+.detail h3{font-size:1.4rem}
+.detail .cat{color:var(--mute);font-size:.85rem}
+.detail p{line-height:1.6;color:#e2ccd1;font-size:.95rem}
+.x{position:absolute;right:14px;top:12px;width:32px;height:32px;border-radius:50%;border:1px solid rgba(255,31,61,.4);background:none;color:var(--text);cursor:pointer}
+.x:hover{border-color:var(--red);box-shadow:0 0 12px var(--red)}
+.hint{position:fixed;bottom:16px;left:0;right:0;text-align:center;color:var(--mute);font-size:.82rem}
+
+@media (max-width:640px){.badge{width:46px;height:46px;font-size:.8rem}.node small{font-size:.62rem}}
+@media (prefers-reduced-motion:reduce){.runes svg,.glow,.core{animation:none}}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <canvas id="fx"></canvas>
+  <div class="tilt">
+    <div class="runes">
+      <div class="glow"></div>
+      <svg class="r1" viewBox="0 0 200 200" fill="none" stroke="#ff1f3d" stroke-width=".5">
+        <circle cx="100" cy="100" r="98"/><circle cx="100" cy="100" r="93" stroke-dasharray="2 3"/>
+        <circle cx="100" cy="100" r="88" stroke-width=".3"/>
+        <polygon points="100,6 181,53 181,147 100,194 19,147 19,53" opacity=".7"/>
+        <polygon points="100,194 19,53 181,53" opacity=".55"/><polygon points="100,6 19,147 181,147" opacity=".55"/>
+      </svg>
+      <svg class="r2" viewBox="0 0 200 200" fill="none" stroke="#ff4d63" stroke-width=".6">
+        <circle cx="100" cy="100" r="98"/><circle cx="100" cy="100" r="89" stroke-dasharray="6 4"/>
+        <rect x="30" y="30" width="140" height="140" opacity=".7"/>
+        <rect x="30" y="30" width="140" height="140" transform="rotate(45 100 100)" opacity=".7"/>
+      </svg>
+      <svg class="r3" viewBox="0 0 200 200" fill="none" stroke="#ff1f3d" stroke-width=".8">
+        <circle cx="100" cy="100" r="98"/><circle cx="100" cy="100" r="72" stroke-dasharray="1 4"/>
+        <polygon points="100,20 169,60 169,140 100,180 31,140 31,60" opacity=".85"/>
+      </svg>
+      <svg class="r4" viewBox="0 0 200 200" fill="none" stroke="#ff7a8c" stroke-width="1">
+        <circle cx="100" cy="100" r="98"/><circle cx="100" cy="100" r="80" stroke-dasharray="3 5"/>
+        <polygon points="100,18 171,141 29,141" opacity=".8"/><polygon points="100,182 29,59 171,59" opacity=".8"/>
+      </svg>
+    </div>
+  </div>
+  <div class="core">LK</div>
+  <div class="nodes" id="nodes"></div>
+</div>
+<p class="hint">Hover to slow the orbit · click a skill to see how it's used</p>
+
+<div class="scrim" id="scrim"></div>
+<div class="detail" id="detail" role="dialog" aria-modal="true" aria-labelledby="dt" aria-hidden="true" inert>
+  <button class="x" id="close" aria-label="Close">✕</button>
+  <h4>How I've used it</h4>
+  <div class="head"><div class="badge" id="db"></div><div><h3 id="dt"></h3><div class="cat" id="dc"></div></div></div>
+  <p id="dp"></p>
+</div>
+
+<script>
+const SKILLS=[
+ {n:"Python",s:"Py",cat:"Programming",d:"Built FastAPI backend services and a Tkinter game with a real-time game loop."},
+ {n:"JavaScript",s:"JS",cat:"Frontend",d:"Used JavaScript for interactive websites, API-powered applications and animated interfaces."},
+ {n:"Java",s:"Jv",cat:"Programming",d:"Applied object-oriented programming in coursework and Java applications."},
+ {n:"SQL",s:"SQL",cat:"Databases",d:"Worked with relational data in SQLite and PostgreSQL-powered web projects."},
+ {n:"HTML",s:"H5",cat:"Frontend",d:"Built semantic website structure and interactive HTML-based interfaces."},
+ {n:"CSS",s:"CSS",cat:"Frontend",d:"Created responsive layouts, transitions, keyframe animations and UI prototypes."},
+ {n:"React",s:"Re",cat:"Frontend",d:"Built the QuickDine, Lumi Movie, Habit Tracker and portfolio interfaces with React."},
+ {n:"TypeScript",s:"TS",cat:"Frontend",d:"Used TypeScript in typed React interfaces including QuickDine and Habit Tracker."},
+ {n:"FastAPI",s:"API",cat:"Backend",d:"Developed Python APIs for Classroom Management and QuickDine, including authentication workflows."},
+ {n:"PostgreSQL",s:"PG",cat:"Databases",d:"Used PostgreSQL for the Classroom Management Dashboard backend."},
+ {n:"Node.js",s:"Node",cat:"Backend",d:"Worked with Node.js and Express in web applications and API integration."},
+ {n:"C++",s:"C++",cat:"Programming",d:"Implemented data structures including arrays, linked lists, stacks and queues."},
+ {n:"Git & GitHub",s:"Git",cat:"Tools",d:"Versioned personal and coursework projects and published repositories for code review."},
+ {n:"UI/UX",s:"UX",cat:"Design",d:"Created wireframes, prototypes and high-fidelity interfaces for web and mobile applications."},
+ {n:"HTML Canvas",s:"2D",cat:"Creative",d:"Worked with Canvas motion and animation systems for creative browser interactions."},
+ {n:"Chrome DevTools",s:"Dev",cat:"Tools",d:"Used browser debugging and performance inspection while developing frontend applications."}
+];
+const $=id=>document.getElementById(id);
+const rings=[
+  {items:SKILLS.slice(0,9),r:.40,speed:.00072,phase:0},
+  {items:SKILLS.slice(9),r:.24,speed:-.0011,phase:.4}
+];
+const nodes=[];
+rings.forEach(ring=>ring.items.forEach((s,i)=>{
+  const b=document.createElement("button");
+  b.className="node";
+  b.innerHTML=`<span class="badge">${s.s}</span><small>${s.n}</small>`;
+  b.setAttribute("aria-label",s.n);
+  b.onclick=()=>open(s);
+  $("nodes").appendChild(b);
+  nodes.push({el:b,ring,i,count:ring.items.length});
+}));
+
+const stage=$("stage"),fx=$("fx"),g=fx.getContext("2d");
+const tiltDeg=58,tilt=tiltDeg*Math.PI/180;
+let slow=1,angle=0,last=performance.now(),w,h,B,D=Math.min(devicePixelRatio||1,2);
+let tabActive=!document.hidden;
+document.addEventListener("visibilitychange",()=>{tabActive=!document.hidden;last=performance.now()});
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function size(){
+  w=stage.clientWidth;h=stage.clientHeight;B=Math.min(w,h*1.25);
+  stage.style.setProperty("--B",B);
+  fx.width=w*D;fx.height=h*D;
+}
+addEventListener("resize",size);size();
+stage.addEventListener("pointerenter",()=>slow=.25);
+stage.addEventListener("pointerleave",()=>slow=1);
+
+/* sparks that lift off the orbit ellipses */
+const sparks=[];
+function emit(){
+  const radii=[.5,.42,.4,.28,.24],R=radii[(Math.random()*radii.length)|0]*B,a=Math.random()*Math.PI*2;
+  sparks.push({x:w/2+Math.cos(a)*R,y:h/2+Math.sin(a)*R*Math.cos(tilt),
+    vx:(Math.random()-.5)*14,vy:-(18+Math.random()*60),l:1.4+Math.random()*2,m:0,s:.8+Math.random()*1.8});
+  const p=sparks[sparks.length-1];p.m=p.l;
+}
+
+function frame(t){
+  const dt=Math.min((t-last)/1000,.05);last=t;
+  if(!tabActive){requestAnimationFrame(frame);return;}
+  if(!reduce)angle+=dt*1000*slow;
+  const cx=w/2,cy=h/2;
+  nodes.forEach(n=>{
+    const a=n.ring.phase*Math.PI*2+(n.i/n.count)*Math.PI*2+angle*n.ring.speed;
+    const R=B*n.ring.r,x=Math.cos(a)*R,z=Math.sin(a)*R;
+    const depth=z*Math.sin(tilt),sc=1+depth/(R*3.2);
+    n.el.style.transform=`translate(${cx+x*sc}px,${cy+z*Math.cos(tilt)*sc}px) translate(-50%,-50%) scale(${sc.toFixed(3)})`;
+    n.el.style.opacity=(.55+.45*(depth/R+1)/2).toFixed(2);
+    n.el.style.zIndex=Math.round(depth+R)+1;
+  });
+
+  g.setTransform(D,0,0,D,0,0);g.clearRect(0,0,w,h);
+  g.globalCompositeOperation="lighter";
+  if(!reduce)for(let i=0;i<3;i++)emit();
+  for(let i=sparks.length-1;i>=0;i--){
+    const p=sparks[i];p.l-=dt;
+    if(p.l<=0){sparks.splice(i,1);continue}
+    p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx+=(Math.random()-.5)*20*dt;
+    const f=p.l/p.m;
+    g.shadowColor="#ff1f3d";g.shadowBlur=10;
+    g.fillStyle=`rgba(255,${60+120*f|0},${80+90*f|0},${f})`;
+    g.beginPath();g.arc(p.x,p.y,p.s*f+.3,0,Math.PI*2);g.fill();
+  }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+let from=null;
+function open(s){
+  from=document.activeElement;
+  $("db").textContent=s.s;$("db").className="badge";
+  $("dt").textContent=s.n;$("dc").textContent=s.cat;$("dp").textContent=s.d;
+  $("scrim").classList.add("on");$("detail").classList.add("on");$("detail").removeAttribute("inert");$("detail").setAttribute("aria-hidden","false");$("close").focus();
+}
+function shut(){
+  $("scrim").classList.remove("on");$("detail").classList.remove("on");$("detail").setAttribute("aria-hidden","true");$("detail").setAttribute("inert","");
+  if(from)from.focus();
+}
+$("close").onclick=shut;$("scrim").onclick=shut;
+addEventListener("keydown",e=>{if(e.key==="Escape")shut()});
+</script>
+</body>
+</html>
