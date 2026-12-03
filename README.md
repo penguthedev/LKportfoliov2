@@ -1,15 +1,15 @@
 # Lin Khant — Formula Edition · RB22 model edition
 
-React 19 + TypeScript + Vite multi-page portfolio for Lin Khant. Black / racing-red design with recruiter-focused content and an actual car mesh (supplied in `2026-redbull-rb22.zip`) behind the homepage introduction.
+React 19 + TypeScript + Vite multi-page portfolio for Lin Khant. Black / neon-white design with recruiter-focused content and an actual car mesh (supplied in `2026-redbull-rb22.zip`) behind the homepage introduction.
 
 
 ## Six fast-to-navigate portfolio pages (V9)
 
 The site now separates content into **Home** (`/`), **About** (`/about`), **Skills** (`/skills`), **Experience** (`/experience`), **Projects** (`/projects`) and **Contact** (`/contact`). The header, Back/Forward browser history, project dialogs and responsive mobile navigation continue to work. The homepage contains a quick directory so visitors do not need to scroll through unrelated sections. Page transitions stay client-side, with no full reload.
 
-`public/skills-orbit.html` is the animated dark/red skills visualization supplied as `lk-skills-red.html`, integrated without changing its orbit graphics or particle effects. Skill descriptions were updated to match the actual React, FastAPI, PostgreSQL, and other technologies already documented in this portfolio, instead of unrelated external projects. Clicking a skill reveals its details. A collapsible text list below the orbit offers an alternative way to browse the skills. Animation respects reduced-motion settings and pauses when its tab is hidden.
+`public/skills-orbit.html` is the animated dark / neon-white skills visualization adapted from `lk-skills-red.html`, retaining its orbit graphics and clickable skill details. Skill descriptions were updated to match the actual React, FastAPI, PostgreSQL, and other technologies already documented in this portfolio, instead of unrelated external projects. Clicking a skill reveals its details. A collapsible text list below the orbit offers an alternative way to browse the skills. Animation respects reduced-motion settings, runs at a capped 24–30 FPS, uses a capped low-count particle system, lowers canvas pixel density, and pauses when the iframe is offscreen, the tab is hidden, or a skill detail dialog is open.
 
-`src/pages.css` contains the page navigation/layout additions. Your black-and-neon-red palette, F1 hero, wheel logo, active internship status, real Live App buttons, GitHub links and original seven UI interactions remain.
+`src/pages.css` contains the page navigation/layout additions. Your black-and-neon-white palette, F1 hero, wheel logo, green internship availability status, real Live App buttons, GitHub links and original seven UI interactions remain.
 
 **Direct URL refreshes:** `netlify.toml`, `public/_redirects` and `vercel.json` already include SPA fallback rules, allowing `/skills` or `/projects` to load directly after deployment.
 
@@ -41,11 +41,11 @@ npm run preview
 - **Hero only:** the car is visually behind `LIN KHANT` and the portfolio content. The HTML text and links stay in front.
 - The 3D iframe has `pointer-events: none`; a limited transparent hover zone reacts to mouse entry/exit and pointer movement. The normal page can scroll even when the cursor is over the car.
 - The original GLB contains *one mesh with 27 material primitives*, not semantically separate mechanical pieces. The viewer divides triangles into approximate physical regions (nose, wings, wheel areas, sidepods, cockpit, body) to animate a **stylized exploded view**, preserving original exterior geometry. An authentic engine-level teardown would require a separate detailed engine and suspension model.
-- Black and crimson material treatment replaces recognisable team-branding materials; metallic finish and selected carbon textures remain.
+- Silver / ice-white metallic material treatment replaces the former crimson highlights and recognisable team-branding materials; dark carbon textures remain.
 - **Continuous rotation:** the car slowly spins on the hero background while its parts assemble. Desktop hover over the right-hand car region smoothly separates the body regions; pointer leave reassembles them while rotation continues. There is no Play button or cinema overlay.
 - Mobile and reduced-motion visitors see the still artwork rendered from the supplied mesh (`public/images/formula-hero-poster.webp`).
 - The car background is intentionally semi-transparent, with deep charcoal text scrims to avoid bright bands behind the name.
-- When WebGL, external Three.js CDN or the GLB cannot load, the static poster remains visible; the portfolio text and navigation still function.
+- When WebGL, the external Three.js CDN or the GLB cannot load, the static poster remains visible; the portfolio text and navigation still function.
 - The rendering loop pauses while hidden, including when the tab is not visible. A capped pixel ratio limits GPU load.
 - The 3D viewer imports Three.js from jsDelivr and therefore needs access to the CDN. For fully offline deployment, install `three` through npm and bundle the viewer into the Vite app.
 
@@ -114,7 +114,7 @@ Screenshot paths and live demo URLs are editable in `src/data/portfolio.ts`. To 
 
 ## Interactive car parts
 
-The homepage uses the supplied Formula-style RB22 GLB as a rotating background. Hover over the car to disassemble it, then click a visible part to read a short explanation and highlight that exterior region. You can also choose a part from the labeled selector using the keyboard. Escaping the hover area reassembles the car. The component descriptions are explanatory, and the mesh partitioning is approximate: the uploaded 3D model does not contain modeled internals or individually named mechanical assemblies.
+The homepage uses the supplied Formula-style RB22 GLB as a rotating background. Hover over the car to disassemble it, then click a visible part to highlight that exterior region and zoom the camera toward it. Click the same part again or click an empty area of the car to clear the selection and return to the wide view. The old on-screen F1 explainer panel and part selector have been removed; the hover, click, zoom and reassembly interactions remain. The component descriptions are explanatory, and the mesh partitioning is approximate: the uploaded 3D model does not contain modeled internals or individually named mechanical assemblies.
 
 On small screens or with reduced-motion enabled, the 3D render is replaced by a static car poster; the selector remains usable as a part guide. Neither the car nor its controls hijack wheel scrolling.
 
@@ -135,8 +135,19 @@ The previous Habit Tracker (and movie preview) blank-dialog bug was a missing `u
 The provided GLB faces its local **+Y direction**, and its rear light is located toward **−Y**. The F1 viewer previously inverted its rear/front mapping. `public/rb22-viewer.html` now maps front wing/nose/wheels to +Y and rear wing/body/wheels to −Y, with corresponding explosion pivots and camera targets. Choosing an exterior part still zooms to it; rotation slows while selected. These are approximate geometry zones, not named mechanical parts within the original GLB.
 
 
-## V8: Neon red and centered wheels
+## V8: Neon white, centered wheels and lightweight Skills animation
 
 The header Home wheel and floating back-to-top wheel now share the same **centered square asset** (`public/images/f1-wheel.png`). The scroll-to-top tyre has no arrow and still rotates as the page moves. Its rotation is disabled under reduced-motion preferences.
 
-`src/neon.css` is the final CSS layer: edit `--neon-red`, `--neon-hot` and `--neon-deep` there to adjust the red lighting without touching the original layout or the green internship-available indicator. The GitHub capture script, interactive UI effects, live project links and F1 part-inspection features are unchanged.
+`src/neon.css` is the final CSS layer: edit `--neon-red`, `--neon-hot` and `--neon-deep` there to adjust the ice-white glow without touching the original layout or the green internship-available indicator. The GitHub capture script, interactive UI effects, live project links and F1 cursor / component interactions are unchanged.
+
+
+## V2 update: neon-white theme, F1 explainer removal and Skills performance
+
+The main portfolio accent system is now ice-white / silver with restrained glow on the existing charcoal background. The internship availability indicator remains green. The wheel images use a grayscale treatment, and the F1 viewer uses neutral metallic paint, white lighting and white selection highlights. The seven separately embedded third-party UI effects in `public/ui-effects/` are intentionally left with their original colors and behavior.
+
+The visible F1 component explanation panel (its heading, paragraph, selector and reset button) has been removed from the hero. The transparent pointer zone remains, so hovering still separates and reassembles the car, and clicking a model region still selects it and zooms the camera.
+
+The Skills orbit is now capped at 30 FPS on standard desktop and 24 FPS on low-power/mobile devices, uses a lower canvas pixel ratio, emits fewer particles with a hard cap, avoids heavy per-particle blur, and stops its animation loop while offscreen, when the tab is hidden, or while a skill detail is open. CSS orbit motion pauses at the same time.
+
+**Build note:** npm dependency installation timed out in the editing environment, so the Vite production build could not be run here. Install dependencies locally and run `npm run build` before deploying.

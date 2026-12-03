@@ -24,10 +24,10 @@ renderer.outputColorSpace=THREE.SRGBColorSpace;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure=1.48;
 document.body.appendChild(renderer.domElement);
-scene.add(new THREE.HemisphereLight(0xf6f2f0,0x1e1118,2.4));
+scene.add(new THREE.HemisphereLight(0xf6f2f0,0x161b24,2.4));
 const white=new THREE.DirectionalLight(0xf7f5f2,3.2);white.position.set(-5,8,7);scene.add(white);
-const red=new THREE.DirectionalLight(0xff263f,4.6);red.position.set(6,3,-4);scene.add(red);
-const edge=new THREE.DirectionalLight(0xc2d4f9,1.65);edge.position.set(-8,4,-8);scene.add(edge);
+const red=new THREE.DirectionalLight(0xf0f5ff,2.8);red.position.set(6,3,-4);scene.add(red);
+const edge=new THREE.DirectionalLight(0xe7efff,1.9);edge.position.set(-8,4,-8);scene.add(edge);
 let loaded=false,stopped=false,hovered=false,explode=0,spin=0,frameId=0,last=0;
 const pointer={x:0,y:0};
 const tempVec=new THREE.Vector3();
@@ -49,7 +49,7 @@ function selectPart(id){
   selectedPart=id;
   for(const [name,materials] of regionMaterials){
     for(const material of materials){
-      material.emissive.setHex(name===id?0xff3458:0x000000);
+      material.emissive.setHex(name===id?0xf4f8ff:0x000000);
       material.emissiveIntensity=name===id?0.26:0;
     }
   }
@@ -62,7 +62,11 @@ function pickPart(x,y){
   raycaster.setFromCamera(rayPointer,camera);
   const found=raycaster.intersectObjects(pickables,false);
   if(found.length){
-    selectPart(found[0].object.userData.partId||null);
+    const id=found[0].object.userData.partId||null;
+    // Clicking the selected region again toggles it off; clicking empty space also resets the view.
+    selectPart(id===selectedPart?null:id);
+  }else if(selectedPart){
+    selectPart(null);
   }
 }
 
@@ -91,9 +95,9 @@ function recolor(material){
  const m=material.clone();const n=(m.name||'').toLowerCase();
  if(/redbull_decals|redbull_number|sw_decals/.test(n))return null;
  if(/paint|redbull_color/.test(n)){
-   m.map=null;m.color.setHex(0xa5122b);m.metalness=.56;m.roughness=.25;
+   m.map=null;m.color.setHex(0xcbd4e2);m.metalness=.72;m.roughness=.24;
  }else if(/redbull_detail|generics2/.test(n)){
-   m.map=null;m.color.setHex(0x2b323e);m.metalness=.54;m.roughness=.33;
+   m.map=null;m.color.setHex(0x414b5a);m.metalness=.62;m.roughness=.29;
  }else if(/carbon/.test(n)){
    m.color.setHex(0x303540);m.metalness=.36;m.roughness=.4;
  }else if(/sidewall/.test(n)){

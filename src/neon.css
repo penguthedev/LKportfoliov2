@@ -1,16 +1,16 @@
-/* V8 — precise tyre presentation and motorsport-inspired neon-red accents.
+/* V8 — precise tyre presentation and motorsport-inspired neon-white accents.
    Keep readable, dark interfaces and the green internship status untouched. */
 :root {
-  --neon-red: #ff2348;
-  --neon-hot: #ff4768;
-  --neon-deep: #b9092d;
-  --neon-halo: rgba(255, 35, 72, .20);
+  --neon-red: #f6f9ff;
+  --neon-hot: #f6f9ff;
+  --neon-deep: #c2cdde;
+  --neon-halo: rgba(246, 249, 255, .20);
   --blue: var(--neon-red);
   --blue-hover: var(--neon-hot);
 }
-::selection { background: #a91336; color: #fff; }
+::selection { background: #c2cdde; color: #fff; }
 a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible {
-  outline: 2px solid #ff6280;
+  outline: 2px solid #f6f9ff;
   outline-offset: 3px;
 }
 
@@ -41,7 +41,7 @@ a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible
   height: 39px;
   min-width: 39px;
   max-width: 39px;
-  box-shadow: 0 0 0 1px rgba(255, 60, 91, .8), 0 0 12px rgba(255, 38, 73, .33);
+  box-shadow: 0 0 0 1px rgba(246, 249, 255, .8), 0 0 12px rgba(246, 249, 255, .33);
 }
 .wheel-mark::before,
 .wordmark .wheel-mark::before,
@@ -77,7 +77,7 @@ a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible
   height: 56px;
   min-width: 56px;
   max-width: 56px;
-  box-shadow: 0 0 0 2px rgba(255, 67, 98, .75), 0 0 18px rgba(255, 32, 71, .37), 0 12px 24px #0009;
+  box-shadow: 0 0 0 2px rgba(246, 249, 255, .75), 0 0 18px rgba(246, 249, 255, .37), 0 12px 24px #0009;
 }
 .back-to-top .wheel-mark img {
   transform: rotate(var(--scroll-wheel-angle, 0deg));
@@ -87,104 +87,97 @@ a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible
 .wordmark:focus-visible .wheel-mark,
 .back-to-top:hover .wheel-mark,
 .back-to-top:focus-visible .wheel-mark {
-  box-shadow: 0 0 0 2px #ff6480, 0 0 15px rgba(255, 34, 72, .85), 0 0 35px rgba(255, 31, 67, .33);
+  box-shadow: 0 0 0 2px #f6f9ff, 0 0 15px rgba(246, 249, 255, .85), 0 0 35px rgba(246, 249, 255, .33);
 }
 
 /* Radiant accents on a dark, legible foreground rather than broad red surfaces. */
 .scroll-progress {
-  background: linear-gradient(90deg, #a00929 0%, #ff2348 55%, #ff8398 100%);
-  box-shadow: 0 0 11px rgba(255, 35, 72, .82), 0 0 21px rgba(255, 35, 72, .4);
+  background: linear-gradient(90deg, #c2cdde 0%, #f6f9ff 55%, #f6f9ff 100%);
+  box-shadow: 0 0 11px rgba(246, 249, 255, .82), 0 0 21px rgba(246, 249, 255, .4);
 }
 .site-header.is-scrolled {
   background: rgba(7, 8, 12, .95);
-  border-bottom: 1px solid rgba(255, 64, 96, .27);
-  box-shadow: 0 9px 28px #0009, 0 1px 16px rgba(255, 35, 72, .08);
+  border-bottom: 1px solid rgba(246, 249, 255, .27);
+  box-shadow: 0 9px 28px #0009, 0 1px 16px rgba(246, 249, 255, .08);
 }
 .wordmark-dot,
 .name-period {
   color: var(--neon-hot);
-  text-shadow: 0 0 9px rgba(255, 51, 83, .66), 0 0 29px rgba(255, 35, 72, .32);
+  text-shadow: 0 0 9px rgba(246, 249, 255, .66), 0 0 29px rgba(246, 249, 255, .32);
 }
 .primary-nav a.is-active,
-.primary-nav a:hover { color: #ff718a; text-shadow: 0 0 12px rgba(255, 44, 77, .38); }
+.primary-nav a:hover { color: #f6f9ff; text-shadow: 0 0 12px rgba(246, 249, 255, .38); }
 .primary-nav a:not(.mobile-nav-email)::after {
   background: var(--neon-hot);
-  box-shadow: 0 0 8px var(--neon-hot), 0 0 17px rgba(255, 47, 83, .38);
+  box-shadow: 0 0 8px var(--neon-hot), 0 0 17px rgba(246, 249, 255, .38);
 }
 .hero,
 .formula-background { background: #06070b !important; }
 .formula-background::before {
   opacity: .62;
-  background: radial-gradient(ellipse at 78% 44%, rgba(255, 23, 62, .29), rgba(138, 12, 34, .10) 29%, transparent 66%);
+  background: radial-gradient(ellipse at 78% 44%, rgba(246, 249, 255, .29), rgba(119, 132, 153, .10) 29%, transparent 66%);
 }
 .formula-background::after { opacity: .31; }
 .hero-eyebrow,
-.scroll-cue { color: #ff6d85; text-shadow: 0 0 13px rgba(255, 37, 76, .26); }
-.eyebrow-dash { background: var(--neon-hot); box-shadow: 0 0 10px rgba(255, 35, 72, .6); }
-.hero-title { text-shadow: 0 6px 24px #000e, 0 0 35px rgba(255, 34, 69, .035); }
+.scroll-cue { color: #f6f9ff; text-shadow: 0 0 13px rgba(246, 249, 255, .26); }
+.eyebrow-dash { background: var(--neon-hot); box-shadow: 0 0 10px rgba(246, 249, 255, .6); }
+.hero-title { text-shadow: 0 6px 24px #000e, 0 0 35px rgba(246, 249, 255, .035); }
 .formula-technical-lines { opacity: .54; }
 
 .btn-primary {
-  border-color: #ff5470;
-  background: linear-gradient(120deg, #c91036, #f52248 65%, #df183c);
+  border-color: #f6f9ff;
+  background: linear-gradient(120deg, #c2cdde, #f6f9ff 65%, #f6f9ff);
   color: #fff;
-  box-shadow: 0 0 0 1px rgba(255, 58, 91, .2), 0 0 18px rgba(255, 28, 67, .3), 0 10px 31px rgba(206, 8, 44, .25);
+  box-shadow: 0 0 0 1px rgba(246, 249, 255, .2), 0 0 18px rgba(246, 249, 255, .3), 0 10px 31px rgba(246, 249, 255, .25);
 }
 .btn-primary:hover,
 .btn-primary:focus-visible {
-  border-color: #ff8197;
-  background: linear-gradient(120deg, #eb163c, #ff3558);
-  box-shadow: 0 0 0 1px rgba(255, 90, 116, .36), 0 0 21px rgba(255, 35, 72, .51), 0 0 44px rgba(255, 25, 66, .19);
+  border-color: #f6f9ff;
+  background: linear-gradient(120deg, #f6f9ff, #f6f9ff);
+  box-shadow: 0 0 0 1px rgba(246, 249, 255, .36), 0 0 21px rgba(246, 249, 255, .51), 0 0 44px rgba(246, 249, 255, .19);
 }
-.btn-outline { border-color: rgba(255, 70, 99, .5); }
+.btn-outline { border-color: rgba(246, 249, 255, .5); }
 .btn-outline:hover,
 .btn-outline:focus-visible {
-  border-color: #ff5773;
-  background: rgba(160, 17, 44, .22);
-  box-shadow: inset 0 0 18px rgba(255, 39, 75, .05), 0 0 15px rgba(255, 32, 72, .20);
+  border-color: #f6f9ff;
+  background: rgba(194, 205, 222, .22);
+  box-shadow: inset 0 0 18px rgba(246, 249, 255, .05), 0 0 15px rgba(246, 249, 255, .20);
 }
 .btn-text:hover,
 .text-link:hover,
-.footer-links a:hover { color: #ff7790; text-shadow: 0 0 11px rgba(255, 46, 80, .42); }
+.footer-links a:hover { color: #f6f9ff; text-shadow: 0 0 11px rgba(246, 249, 255, .42); }
 
 /* Bring a consistent glow to interactive surfaces, not whole paragraphs. */
 .section-number,
 .display-heading em,
-.studies-heading em { color: #ff536f; }
-.section-label-line { background: linear-gradient(90deg, rgba(255, 50, 84, .75), rgba(255, 50, 84, .04)); }
-.timeline-node { border-color: var(--neon-hot); box-shadow: 0 0 0 5px rgba(255, 39, 73, .11), 0 0 17px rgba(255, 37, 72, .28); }
+.studies-heading em { color: #f6f9ff; }
+.section-label-line { background: linear-gradient(90deg, rgba(246, 249, 255, .75), rgba(246, 249, 255, .04)); }
+.timeline-node { border-color: var(--neon-hot); box-shadow: 0 0 0 5px rgba(246, 249, 255, .11), 0 0 17px rgba(246, 249, 255, .28); }
 .skill-card, .project-card, .study-card, .about-focus { transition: border-color .25s ease, box-shadow .25s ease, transform .25s ease; }
 .skill-card:hover,
 .project-card:hover,
 .study-card:hover,
 .about-focus:hover {
-  border-color: rgba(255, 67, 101, .64);
-  box-shadow: 0 0 0 1px rgba(255, 44, 79, .09), 0 0 30px rgba(255, 31, 71, .16), 0 20px 46px #0006;
+  border-color: rgba(246, 249, 255, .64);
+  box-shadow: 0 0 0 1px rgba(246, 249, 255, .09), 0 0 30px rgba(246, 249, 255, .16), 0 20px 46px #0006;
 }
 .project-card:hover { transform: translateY(-4px); }
 .project-card .project-demo,
-.project-card .project-live { color: #ff7790; }
+.project-card .project-live { color: #f6f9ff; }
 .project-demo:hover,
 .project-source:hover,
-.project-live:hover { color: #ffa0b1; text-shadow: 0 0 13px rgba(255, 40, 74, .31); }
+.project-live:hover { color: #f6f9ff; text-shadow: 0 0 13px rgba(246, 249, 255, .31); }
 .filter-button.is-current {
-  background: rgba(154, 15, 43, .35);
-  color: #ffecf0;
-  border-color: rgba(255, 73, 103, .8);
-  box-shadow: 0 0 16px rgba(255, 34, 71, .18);
+  background: rgba(194, 205, 222, .35);
+  color: #f6f9ff;
+  border-color: rgba(246, 249, 255, .8);
+  box-shadow: 0 0 16px rgba(246, 249, 255, .18);
 }
-.project-search:focus-within { border-color: #ff5875; box-shadow: 0 0 0 2px rgba(255, 46, 81, .16), 0 0 13px rgba(255, 37, 74, .15); }
-.more-projects:hover { border-color: rgba(255, 66, 96, .75); box-shadow: 0 0 24px rgba(255, 28, 66, .12); }
-.formula-parts-panel {
-  border-color: rgba(255, 66, 100, .50);
-  box-shadow: 0 0 1px rgba(255, 70, 100, .75), 0 0 21px rgba(255, 34, 72, .12), 0 22px 55px #000b;
-}
-.formula-parts-actions select:hover,
-.formula-parts-actions button:hover:not(:disabled) { border-color: #ff6c85; box-shadow: 0 0 13px rgba(255, 35, 72, .2); }
-.formula-parts-eyebrow { color: #ff8298; }
-.contact-panel { border-color: rgba(255, 62, 95, .40); box-shadow: 0 0 40px rgba(255, 27, 64, .09); }
-.contact-orbit { border-color: rgba(255, 50, 83, .25); box-shadow: 0 0 0 72px rgba(255, 28, 65, .045), 0 0 0 142px rgba(255, 28, 65, .025); }
-.contact-content h2 em { color: #ff728a; text-shadow: 0 0 18px rgba(255, 38, 76, .20); }
+.project-search:focus-within { border-color: #f6f9ff; box-shadow: 0 0 0 2px rgba(246, 249, 255, .16), 0 0 13px rgba(246, 249, 255, .15); }
+.more-projects:hover { border-color: rgba(246, 249, 255, .75); box-shadow: 0 0 24px rgba(246, 249, 255, .12); }
+.contact-panel { border-color: rgba(246, 249, 255, .40); box-shadow: 0 0 40px rgba(246, 249, 255, .09); }
+.contact-orbit { border-color: rgba(246, 249, 255, .25); box-shadow: 0 0 0 72px rgba(246, 249, 255, .045), 0 0 0 142px rgba(246, 249, 255, .025); }
+.contact-content h2 em { color: #f6f9ff; text-shadow: 0 0 18px rgba(246, 249, 255, .20); }
 
 /* Preserve green available-for-internship semantics. */
 .availability-dot,
@@ -206,15 +199,60 @@ a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible
 .project-card-footer .project-live-primary,
 .project-dialog .project-live-primary {
   color: #fff;
-  border-color: #ff5671;
-  background: linear-gradient(135deg, #bf1032, #eb2248);
-  box-shadow: 0 0 15px rgba(255, 31, 70, .22);
+  border-color: #f6f9ff;
+  background: linear-gradient(135deg, #c2cdde, #f6f9ff);
+  box-shadow: 0 0 15px rgba(246, 249, 255, .22);
 }
 .project-card-footer .project-live-primary:hover,
 .project-card-footer .project-live-primary:focus-visible,
 .project-dialog .project-live-primary:hover {
   color: #fff;
-  border-color: #ff8c9e;
-  background: linear-gradient(135deg, #e31c41, #ff3a5d);
-  box-shadow: 0 0 21px rgba(255, 31, 70, .45);
+  border-color: #f6f9ff;
+  background: linear-gradient(135deg, #f6f9ff, #f6f9ff);
+  box-shadow: 0 0 21px rgba(246, 249, 255, .45);
 }
+
+
+/* V2 white-neon finish: bright surfaces use dark ink for clear contrast. */
+.btn-primary {
+  color: #090c12 !important;
+  background: linear-gradient(120deg, #c5cfdf 0%, #ffffff 58%, #e7edf7 100%);
+  border-color: #ffffff;
+  box-shadow: 0 0 0 1px rgba(242,247,255,.42), 0 0 18px rgba(238,245,255,.42), 0 10px 31px rgba(208,220,239,.18);
+}
+.btn-primary:hover,
+.btn-primary:focus-visible {
+  color: #05070b !important;
+  background: linear-gradient(120deg, #ffffff, #dce6f4);
+  border-color: #ffffff;
+  box-shadow: 0 0 0 1px rgba(255,255,255,.62), 0 0 23px rgba(240,247,255,.62), 0 0 42px rgba(224,235,250,.26);
+}
+.project-card-footer .project-live-primary,
+.project-dialog .project-live-primary {
+  color: #090c12 !important;
+  border-color: #ffffff;
+  background: linear-gradient(135deg, #cbd5e4, #f8faff);
+  box-shadow: 0 0 17px rgba(236,244,255,.34);
+}
+.project-card-footer .project-live-primary:hover,
+.project-card-footer .project-live-primary:focus-visible,
+.project-dialog .project-live-primary:hover {
+  color: #05070b !important;
+  border-color: #ffffff;
+  background: linear-gradient(135deg, #ffffff, #dce6f4);
+  box-shadow: 0 0 24px rgba(236,244,255,.56);
+}
+.wheel-mark img { filter: grayscale(1) brightness(1.18) contrast(1.05); }
+
+
+/* Contrast refinements for pale neon-white active states. */
+::selection { background: #dce6f4; color: #0a0d13; }
+.about-stamp { color: #0a0d13 !important; background: linear-gradient(145deg,#ffffff,#dce6f4) !important; box-shadow: 0 0 0 1px rgba(255,255,255,.62), 0 0 24px rgba(235,243,255,.44) !important; }
+.filter-button.is-current { color: #0a0d13 !important; background: #dce6f4 !important; border-color: #ffffff !important; }
+.study-run-button:hover { color: #0a0d13 !important; background: #f7faff !important; border-color: #ffffff !important; }
+.lab-switches button.selected,
+.lab-action,
+.lab-slide,
+.nav-floating .active { color: #0a0d13 !important; }
+.lab-action:hover { color: #05070b !important; background: #ffffff !important; }
+.lab-magnetic:hover,.lab-magnetic.is-selected { color: #f7faff; background: #252d3a; border-color: #edf3ff; }

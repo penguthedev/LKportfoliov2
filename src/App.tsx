@@ -235,7 +235,7 @@ function Skills() {
             src="/skills-orbit.html"
             className="skills-orbit-frame"
             title="Interactive rotating skills orbit: click a skill to view my experience"
-            loading="eager"
+            loading="lazy"
           />
         </div>
         <details className="skills-accessible-list">

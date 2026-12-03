@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
-import { RotateCcw, ScanLine } from 'lucide-react';
 import { carParts, type CarPartId } from '../data/carParts';
 
 /** Real GLB is rendered behind the hero HTML; only a narrow overlay handles part selection. */
@@ -32,9 +31,13 @@ export function RacingCarHero() {
       if (event.origin !== window.location.origin || event.source !== iframe.current?.contentWindow || event.data?.source !== 'lin-f1') return;
       if (event.data.type === 'READY') setReady(true);
       if (event.data.type === 'ERROR') { setFailed(true); setReady(false); }
-      if (event.data.type === 'SELECTED' && typeof event.data.part === 'string') {
-        const part = carParts.find(item => item.id === event.data.part);
-        if (part) setSelected(part.id);
+      if (event.data.type === 'SELECTED') {
+        if (event.data.part === null) {
+          setSelected(null);
+        } else if (typeof event.data.part === 'string') {
+          const part = carParts.find(item => item.id === event.data.part);
+          if (part) setSelected(part.id);
+        }
       }
     };
     window.addEventListener('message', receive);
@@ -66,11 +69,6 @@ export function RacingCarHero() {
     send('POINTER', pointerCoords(event));
   }
 
-  function choosePart(part: CarPartId | null) {
-    setSelected(part);
-    if (ready) send('SELECT', { part });
-  }
-  const part = carParts.find(item => item.id === selected);
 
   return (
     <div ref={backdrop} className={`formula-background ${selected ? 'is-inspecting' : ''}`} aria-label="Rotating Formula-inspired racing car visual">
@@ -82,30 +80,14 @@ export function RacingCarHero() {
       <div className="formula-technical-lines" aria-hidden="true" />
       {canLoad && ready && (
         <div className="formula-hover-zone"
-          aria-label="Car parts: hover to separate and click a visible component to inspect it"
+          aria-label="Interactive car model: hover to separate components and click a component to zoom in"
           onPointerEnter={event => { if (event.pointerType !== 'touch') send('HOVER', { active: true }); }}
           onPointerMove={onPointerMove}
           onPointerLeave={() => send('HOVER', { active: false })}
           onClick={event => send('CLICK', pointerCoords(event))}
-          title="Click a car part to see what it does"
+          title="Hover to separate the car; click a component to zoom in. Click it again or click empty space to reset."
         />
       )}
-      <div className="formula-parts-panel">
-        <div className="formula-parts-eyebrow"><ScanLine size={15} aria-hidden="true" /> EXPLORE THE F1 DESIGN</div>
-        <div aria-live="polite" className="formula-parts-detail">
-          <h3>{part?.title ?? 'Explore the car'}</h3>
-          <p>{part?.description ?? 'Move the cursor over the car to separate its components. Click a part to see what it does, or choose one below.'}</p>
-        </div>
-        <div className="formula-parts-actions">
-          <label className="sr-only" htmlFor="car-part-picker">Choose a car component</label>
-          <select id="car-part-picker" value={selected ?? ''} onChange={event => choosePart((event.target.value || null) as CarPartId | null)}>
-            <option value="">Select a part</option>
-            {carParts.map(item => <option value={item.id} key={item.id}>{item.title}</option>)}
-          </select>
-          <button type="button" title="Clear car selection" aria-label="Clear car selection" onClick={() => choosePart(null)} disabled={!selected}><RotateCcw size={17} /></button>
-        </div>
-        <p className="formula-parts-note">Illustrative exterior anatomy · 3D model</p>
-      </div>
     </div>
   );
 }
